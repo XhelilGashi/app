@@ -1,0 +1,6 @@
+{
+  "name": "Contract Generator",
+  "description": "Generate employment contracts based on user input, supporting multiple countries and languages, and export as 9 segmented PDFs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

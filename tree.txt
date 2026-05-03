@@ -1,0 +1,72 @@
+/app/applet
+├── app
+|  └── applet
+|     ├── append_contract_i18n.cjs
+|     └── update.mjs
+├── firebase-applet-config.json
+├── firebase-blueprint.json
+├── firestore.rules
+├── fix_i18n.cjs
+├── index.html
+├── locales
+|  ├── de.json
+|  ├── en.json
+|  └── sq.json
+├── metadata.json
+├── package-lock.json
+├── package.json
+├── project
+|  └── update_constants.js
+├── public
+|  └── icon.png
+├── scripts
+|  └── patch_i18n.js
+├── src
+|  ├── App.tsx
+|  ├── components
+|  |  ├── AIChatBot.tsx
+|  |  ├── ActionCard.tsx
+|  |  ├── AddExpenseModal.tsx
+|  |  ├── ContractForm.tsx
+|  |  ├── ContractPreviewModal.tsx
+|  |  ├── CookieConsent.tsx
+|  |  └── Layout.tsx
+|  ├── i18n.ts
+|  ├── index.css
+|  ├── lib
+|  |  ├── CountryContext.tsx
+|  |  ├── FormPreviewContext.tsx
+|  |  ├── activityStore.ts
+|  |  ├── constants.ts
+|  |  ├── cvTranslations.ts
+|  |  ├── employeeStore.ts
+|  |  ├── firebase.ts
+|  |  ├── languages.ts
+|  |  ├── pdfGenerator.ts
+|  |  ├── router.ts
+|  |  ├── schema.ts
+|  |  ├── settingsStore.ts
+|  |  ├── settingsTranslations.ts
+|  |  ├── types.ts
+|  |  ├── useAuth.ts
+|  |  ├── useExpenses.ts
+|  |  └── utils.ts
+|  ├── main.tsx
+|  └── pages
+|     ├── AIChatPage.tsx
+|     ├── CvGenerator.tsx
+|     ├── Dashboard.tsx
+|     ├── EmployeeProfilePage.tsx
+|     ├── EmployeesPage.tsx
+|     ├── SavedContracts.tsx
+|     ├── Settings.tsx
+|     └── TerminationPage.tsx
+├── tsconfig.json
+├── update_constants.js
+├── vite.config.ts
+└── workspace
+   └── update.mjs
+
+directory: 1180 file: 7883
+
+ignored: directory (117)

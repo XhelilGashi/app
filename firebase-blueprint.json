@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Contract": {
+      "title": "Employment Contract",
+      "description": "A generated employment contract",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "country": { "type": "string" },
+        "language": { "type": "string" },
+        "companyData": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "cityZip": { "type": "string" },
+            "representative": { "type": "string" }
+          }
+        },
+        "employeeData": {
+          "type": "object",
+          "properties": {
+            "firstName": { "type": "string" },
+            "lastName": { "type": "string" },
+            "birthdate": { "type": "string" },
+            "address": { "type": "string" }
+          }
+        },
+        "jobDetails": {
+          "type": "object",
+          "properties": {
+            "position": { "type": "string" },
+            "salary": { "type": "number" },
+            "salaryType": { "type": "string", "enum": ["hourly", "monthly"] },
+            "weeklyHours": { "type": "number" },
+            "startDate": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "country", "language", "companyData", "employeeData", "jobDetails", "createdAt"]
+    }
+  },
+  "firestore": {
+    "contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/Contract" },
+      "description": "Stores generated contracts for users."
+    }
+  }
+}

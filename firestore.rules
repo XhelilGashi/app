@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+
+    function isValidContract(data) {
+      return data.keys().hasAll(['userId', 'country', 'language', 'companyData', 'employeeData', 'jobDetails', 'createdAt'])
+        && data.keys().size() == 7
+        && data.userId is string && data.userId.size() > 0 && data.userId == request.auth.uid
+        && data.country is string && data.country.size() > 0
+        && data.language is string && data.language.size() > 0
+        && data.companyData is map
+        && data.companyData.name is string && data.companyData.name.size() > 0
+        && data.employeeData is map
+        && data.employeeData.firstName is string && data.employeeData.firstName.size() > 0
+        && data.jobDetails is map
+        && data.jobDetails.position is string && data.jobDetails.position.size() > 0
+        && data.createdAt == request.time;
+    }
+
+    match /contracts/{contractId} {
+      allow read: if isOwner(resource.data.userId);
+      allow list: if isOwner(resource.data.userId); // Ensure client filters by userId (if supported, otherwise restricted to resource owner)
+      
+      allow create: if isSignedIn() 
+        && isValidId(contractId) 
+        && isValidContract(incoming());
+
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /activities/{activityId} {
+      allow read, list: if isOwner(resource.data.userId);
+      allow create: if isSignedIn()
+        && isValidId(activityId)
+        && incoming().userId == request.auth.uid;
+    }
+
+    match /invoices/{invoiceId} {
+      allow read, list: if isOwner(resource.data.userId);
+    }
+  }
+}
